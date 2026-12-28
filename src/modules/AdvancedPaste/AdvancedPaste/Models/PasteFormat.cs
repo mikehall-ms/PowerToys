@@ -46,6 +46,8 @@ public sealed class PasteFormat
 
     public string IconGlyph => Metadata.IconGlyph;
 
+    public string IconPathData => Metadata.IconPathData;
+
     public string Name { get; private init; }
 
     public PasteFormats Format { get; private init; }

@@ -63,6 +63,10 @@ namespace Microsoft.PowerToys.Settings.UI.Library
                     () => Properties.PasteAsJsonShortcut,
                     value => Properties.PasteAsJsonShortcut = value ?? new HotkeySettings(),
                     "PasteAsJson_Shortcut"),
+                new HotkeyAccessor(
+                    () => Properties.PasteAsBase64Shortcut,
+                    value => Properties.PasteAsBase64Shortcut = value ?? new HotkeySettings(),
+                    "PasteAsBase64_Shortcut"),
             };
 
             string[] additionalActionHeaderKeys =

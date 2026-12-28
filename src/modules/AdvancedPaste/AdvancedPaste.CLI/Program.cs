@@ -32,7 +32,7 @@ public static partial class Program
     internal const int RuntimeErrorExitCode = 1;
     internal const int ArgumentErrorExitCode = 2;
     internal const int MaximumInputCharacters = 16 * 1024 * 1024;
-    private const string SupportedActions = "plain-text, markdown, json, fix-spelling-and-grammar, image-to-text, paste-as-txt-file, paste-as-png-file, paste-as-jpg-file, paste-as-html-file, transcode-to-mp3, transcode-to-mp4, or paste-with-ai";
+    private const string SupportedActions = "plain-text, markdown, json, base64, fix-spelling-and-grammar, image-to-text, paste-as-txt-file, paste-as-png-file, paste-as-jpg-file, paste-as-html-file, transcode-to-mp3, transcode-to-mp4, or paste-with-ai";
     private const string TransformUsage = "Usage: PowerToys.AdvancedPaste.CLI.exe transform (--action <name>|--custom-action <id-or-name>) [--input <path>|--stdin|--clipboard] [--output <path>|--stdout|--output-clipboard] [--prompt <text>] [--provider <id>] [--json]";
     private const string ActionsListUsage = "Usage: PowerToys.AdvancedPaste.CLI.exe actions list [--json]";
     private const string ProvidersListUsage = "Usage: PowerToys.AdvancedPaste.CLI.exe providers list [--json]";
@@ -379,9 +379,11 @@ public static partial class Program
                 return WriteArgumentError(stderr, json, "invalid_output_mode", "Specify at most one output mode: --output, --stdout, or --output-clipboard. Clipboard is the default.");
             }
 
-            var input = await CliInputReader.ReadAsync(inputFile, stdinRequested, clipboard, stdin, MaximumInputCharacters, cancellationToken);
+            // Base64 encodes file bytes unchanged, so files must not be decoded to text first (that would drop BOMs and change encodings).
+            var preserveFileBytes = string.IsNullOrWhiteSpace(customAction) && string.Equals(action, "base64", StringComparison.OrdinalIgnoreCase);
+            var input = await CliInputReader.ReadAsync(inputFile, stdinRequested, clipboard, stdin, MaximumInputCharacters, cancellationToken, preserveFileBytes);
             var clipboardSnapshot = input;
-            if (clipboardRequested)
+            if (clipboardRequested && !preserveFileBytes)
             {
                 input = await CliInputReader.ReadClipboardFileContentAsync(input, MaximumInputCharacters, cancellationToken);
             }

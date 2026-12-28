@@ -48,6 +48,8 @@ namespace AdvancedPaste.Settings
 
         public int PasteAsJpgQuality { get; private set; }
 
+        public int PasteAsBase64MaxInputSizeMiB { get; private set; }
+
         public IReadOnlyList<AdvancedPasteCustomAction> CustomActions => _customActions;
 
         public string FixSpellingAndGrammarPrompt { get; private set; } = string.Empty;
@@ -78,6 +80,7 @@ namespace AdvancedPaste.Settings
             CloseAfterLosingFocus = false;
             EnableClipboardPreview = true;
             PasteAsJpgQuality = AdvancedPasteProperties.DefaultPasteAsJpgQuality;
+            PasteAsBase64MaxInputSizeMiB = AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB;
             PasteAIConfiguration = new PasteAIConfiguration();
             _additionalActions = [];
             _customActions = [];
@@ -139,6 +142,7 @@ namespace AdvancedPaste.Settings
                                 CloseAfterLosingFocus = properties.CloseAfterLosingFocus;
                                 EnableClipboardPreview = properties.EnableClipboardPreview;
                                 PasteAsJpgQuality = properties.PasteAsJpgQuality?.Value ?? AdvancedPasteProperties.DefaultPasteAsJpgQuality;
+                                PasteAsBase64MaxInputSizeMiB = properties.PasteAsBase64MaxInputSizeMiB?.Value ?? AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB;
                                 PasteAIConfiguration = properties.PasteAIConfiguration ?? new PasteAIConfiguration();
 
                                 var fixSpellingAction = properties.AdditionalActions.FixSpellingAndGrammar;

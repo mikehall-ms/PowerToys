@@ -59,6 +59,8 @@ internal sealed class IntegrationTestUserSettings : IUserSettings
 
     public int PasteAsJpgQuality => AdvancedPasteProperties.DefaultPasteAsJpgQuality;
 
+    public int PasteAsBase64MaxInputSizeMiB => AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB;
+
     public string FixSpellingAndGrammarPrompt => string.Empty;
 
     public string FixSpellingAndGrammarSystemPrompt => string.Empty;

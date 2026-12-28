@@ -43,7 +43,7 @@ Input defaults to the clipboard; use at most one of `--input <path>`, `--stdin`,
 
 Clipboard modes use the Win32/OLE clipboard so they do not require a foreground app window. Like the Windows clipboard itself, they require an interactive user session; use file or standard-stream modes for services and session-0 automation.
 
-Built-in actions are `plain-text`, `markdown`, `json`, `fix-spelling-and-grammar`, `image-to-text`, `paste-as-txt-file`, `paste-as-png-file`, `paste-as-jpg-file`, `paste-as-html-file`, `transcode-to-mp3`, `transcode-to-mp4`, and `paste-with-ai`. Use `actions list` to include configured custom actions. The CLI honors the Advanced Paste enabled policy and AI actions honor the configured provider, AI-related GPO, moderation, and credentials; `--provider <id>` selects another configured provider.
+Built-in actions are `plain-text`, `markdown`, `json`, `base64`, `fix-spelling-and-grammar`, `image-to-text`, `paste-as-txt-file`, `paste-as-png-file`, `paste-as-jpg-file`, `paste-as-html-file`, `transcode-to-mp3`, `transcode-to-mp4`, and `paste-with-ai`. Use `actions list` to include configured custom actions. The CLI honors the Advanced Paste enabled policy and AI actions honor the configured provider, AI-related GPO, moderation, and credentials; `--provider <id>` selects another configured provider.
 
 Root `--help` and `transform --help` describe every built-in action, input/output defaults, AI/custom-action setup, examples, size limits, cancellation, and exit codes without loading settings or providers. `actions list` includes descriptions; its JSON array uses keys `name`, `kind`, `id`, `requiresPrompt`, and `description`. Saved custom actions are discovered through `actions list`, since they depend on the user's configuration.
 
@@ -72,6 +72,16 @@ For `transform`, `--json` emits one UTF-8 JSON result envelope on stdout (`statu
 Run `src\modules\AdvancedPaste\AdvancedPaste.CLI\SmokeTest.ps1` after building the CLI to exercise help, stdin/stdout, file input/output, JSON output, and failing argument paths against the built executable.
 
 The CLI uses the centrally pinned System.CommandLine 2.0 API. Register options and subcommands through `Options` and `Subcommands`, read parsed values with `ParseResult.GetValue`, and route help through `InvocationConfiguration.Output` and `Error`. Keep option-value token checks when detecting help so a prompt or file path such as `-h` is not treated as a help request. `AdvancedPaste.Cli.UnitTests` covers these cases, command aliases, JSON output, and exit codes.
+
+### Paste as Base64
+
+`PasteFormats.Base64` is a core action that appears after **Paste as JSON** and can have its own direct shortcut (no default). `Base64Helper` picks its input in this order:
+
+1. If the clipboard holds storage items, there must be exactly one regular file, and its bytes are encoded unchanged. Multiple files or a folder are rejected with an explanation; the action never falls back to the item path text.
+2. Otherwise a bitmap is encoded as PNG.
+3. Otherwise plain text is encoded as UTF-8. HTML, RTF, and app-specific formats are not encoded directly.
+
+The output is raw Base64 text, not a `data:` URI. Input larger than `paste-as-base64-max-input-size-mib` (default 10, range 1–100 MiB) is rejected before encoding. A file is checked against its length before it is read, and the read stops once it passes the limit. In the CLI, `base64` also reads files byte for byte, from `--input` or from a single file copied in Explorer, so BOMs and UTF-16 encodings are kept. Clipboard or `--stdin` text has no original bytes and is encoded as UTF-8.
 
 ### Paste with AI Preview
 

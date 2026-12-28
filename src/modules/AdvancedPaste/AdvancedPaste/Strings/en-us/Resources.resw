@@ -226,6 +226,16 @@
   <data name="PasteAsJson" xml:space="preserve">
     <value>Paste as JSON</value>
   </data>
+  <data name="PasteAsBase64" xml:space="preserve">
+    <value>Paste as Base64</value>
+  </data>
+  <data name="PasteAsBase64_SingleFileRequired" xml:space="preserve">
+    <value>Copy a single file to paste as Base64. Multiple files and folders aren't supported.</value>
+  </data>
+  <data name="PasteAsBase64_InputTooLarge" xml:space="preserve">
+    <value>The clipboard content is larger than the {0} MiB limit for Paste as Base64. You can raise the limit in Settings.</value>
+    <comment>{0} is the maximum input size in mebibytes (MiB)</comment>
+  </data>
   <data name="PasteAsMarkdown" xml:space="preserve">
     <value>Paste as markdown</value>
   </data>

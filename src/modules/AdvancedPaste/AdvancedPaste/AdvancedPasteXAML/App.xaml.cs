@@ -149,6 +149,10 @@ namespace AdvancedPaste
             {
                 await viewModel.ExecutePasteFormatAsync(PasteFormats.Json, PasteActionSource.GlobalKeyboardShortcut);
             }
+            else if (messageType == PowerToys.Interop.Constants.AdvancedPasteBase64Message())
+            {
+                await viewModel.ExecutePasteFormatAsync(PasteFormats.Base64, PasteActionSource.GlobalKeyboardShortcut);
+            }
             else if (messageType == PowerToys.Interop.Constants.AdvancedPasteAdditionalActionMessage())
             {
                 await OnAdvancedPasteAdditionalActionHotkey(messageParts);

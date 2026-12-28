@@ -18,12 +18,19 @@ namespace Microsoft.PowerToys.Settings.UI.Library
 
         public const int DefaultPasteAsJpgQuality = 90;
 
+        public const int DefaultPasteAsBase64MaxInputSizeMiB = 10;
+
+        public const int MinPasteAsBase64MaxInputSizeMiB = 1;
+
+        public const int MaxPasteAsBase64MaxInputSizeMiB = 100;
+
         public AdvancedPasteProperties()
         {
             AdvancedPasteUIShortcut = DefaultAdvancedPasteUIShortcut;
             PasteAsPlainTextShortcut = DefaultPasteAsPlainTextShortcut;
             PasteAsMarkdownShortcut = new();
             PasteAsJsonShortcut = new();
+            PasteAsBase64Shortcut = new();
             CustomActions = new();
             AdditionalActions = new();
             IsAIEnabled = false;
@@ -33,6 +40,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             EnableClipboardPreview = true;
             AutoCopySelectionForCustomActionHotkey = false;
             PasteAsJpgQuality = new IntProperty(DefaultPasteAsJpgQuality);
+            PasteAsBase64MaxInputSizeMiB = new IntProperty(DefaultPasteAsBase64MaxInputSizeMiB);
             PasteAIConfiguration = new();
         }
 
@@ -102,6 +110,9 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         [JsonPropertyName("paste-as-json-hotkey")]
         public HotkeySettings PasteAsJsonShortcut { get; set; }
 
+        [JsonPropertyName("paste-as-base64-hotkey")]
+        public HotkeySettings PasteAsBase64Shortcut { get; set; }
+
         [JsonPropertyName("custom-actions")]
         [CmdConfigureIgnoreAttribute]
         public AdvancedPasteCustomActions CustomActions { get; set; }
@@ -112,6 +123,9 @@ namespace Microsoft.PowerToys.Settings.UI.Library
 
         [JsonPropertyName("paste-as-jpg-quality")]
         public IntProperty PasteAsJpgQuality { get; set; }
+
+        [JsonPropertyName("paste-as-base64-max-input-size-mib")]
+        public IntProperty PasteAsBase64MaxInputSizeMiB { get; set; }
 
         [JsonPropertyName("paste-ai-configuration")]
         [CmdConfigureIgnoreAttribute]

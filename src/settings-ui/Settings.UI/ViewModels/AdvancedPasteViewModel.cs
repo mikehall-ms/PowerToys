@@ -132,6 +132,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
                 AdvancedPasteUIShortcut,
                 PasteAsMarkdownShortcut,
                 PasteAsJsonShortcut,
+                PasteAsBase64Shortcut,
             };
 
             foreach (var action in _additionalActions.GetAllActions())
@@ -484,6 +485,21 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public HotkeySettings PasteAsBase64Shortcut
+        {
+            get => _advancedPasteSettings.Properties.PasteAsBase64Shortcut;
+            set
+            {
+                if (_advancedPasteSettings.Properties.PasteAsBase64Shortcut != value)
+                {
+                    _advancedPasteSettings.Properties.PasteAsBase64Shortcut = value ?? new HotkeySettings();
+                    OnPropertyChanged(nameof(IsConflictingCopyShortcut));
+                    OnPropertyChanged(nameof(PasteAsBase64Shortcut));
+                    SaveAndNotifySettings();
+                }
+            }
+        }
+
         public PasteAIConfiguration PasteAIConfiguration
         {
             get
@@ -605,6 +621,24 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public int MinPasteAsBase64MaxInputSizeMiB => AdvancedPasteProperties.MinPasteAsBase64MaxInputSizeMiB;
+
+        public int MaxPasteAsBase64MaxInputSizeMiB => AdvancedPasteProperties.MaxPasteAsBase64MaxInputSizeMiB;
+
+        public int PasteAsBase64MaxInputSizeMiB
+        {
+            get => _advancedPasteSettings.Properties.PasteAsBase64MaxInputSizeMiB.Value;
+            set
+            {
+                var clampedValue = Math.Clamp(value, AdvancedPasteProperties.MinPasteAsBase64MaxInputSizeMiB, AdvancedPasteProperties.MaxPasteAsBase64MaxInputSizeMiB);
+                if (clampedValue != _advancedPasteSettings.Properties.PasteAsBase64MaxInputSizeMiB.Value)
+                {
+                    _advancedPasteSettings.Properties.PasteAsBase64MaxInputSizeMiB.Value = clampedValue;
+                    NotifySettingsChanged();
+                }
+            }
+        }
+
         public bool AutoCopySelectionForCustomActionHotkey
         {
             get => _advancedPasteSettings.Properties.AutoCopySelectionForCustomActionHotkey;
@@ -620,7 +654,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
         public bool IsConflictingCopyShortcut =>
             _customActions.Select(customAction => customAction.Shortcut)
-                          .Concat(new[] { PasteAsPlainTextShortcut, AdvancedPasteUIShortcut, PasteAsMarkdownShortcut, PasteAsJsonShortcut })
+                          .Concat(new[] { PasteAsPlainTextShortcut, AdvancedPasteUIShortcut, PasteAsMarkdownShortcut, PasteAsJsonShortcut, PasteAsBase64Shortcut })
                           .Any(hotkey => WarnHotkeys.Contains(hotkey.ToString()));
 
         public bool IsAdditionalActionConflictingCopyShortcut
@@ -1328,6 +1362,13 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             {
                 target.PasteAsJpgQuality.Value = sourcePasteAsJpgQuality;
                 OnPropertyChanged(nameof(PasteAsJpgQuality));
+            }
+
+            var sourcePasteAsBase64MaxInputSizeMiB = source.PasteAsBase64MaxInputSizeMiB?.Value ?? AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB;
+            if (target.PasteAsBase64MaxInputSizeMiB.Value != sourcePasteAsBase64MaxInputSizeMiB)
+            {
+                target.PasteAsBase64MaxInputSizeMiB.Value = sourcePasteAsBase64MaxInputSizeMiB;
+                OnPropertyChanged(nameof(PasteAsBase64MaxInputSizeMiB));
             }
 
             if (target.AutoCopySelectionForCustomActionHotkey != source.AutoCopySelectionForCustomActionHotkey)

@@ -318,6 +318,32 @@ public class CliInputReaderTests
         }
     }
 
+    [TestMethod]
+    public async Task PreserveFileBytes_KeepsTextFileAsFileSoBase64MatchesOriginalBytes()
+    {
+        var inputPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.txt");
+        await File.WriteAllTextAsync(inputPath, "héllo", Encoding.Unicode);
+        try
+        {
+            var input = await CliInputReader.ReadAsync(
+                inputFile: new FileInfo(inputPath),
+                stdinRequested: false,
+                clipboard: new TestClipboardAdapter(),
+                stdin: TextReader.Null,
+                maximumTextCharacters: 100,
+                cancellationToken: CancellationToken.None,
+                preserveFileBytes: true);
+
+            Assert.IsFalse(input.Contains(StandardDataFormats.Text));
+            var encodedBytes = await AdvancedPaste.Helpers.Base64Helper.GetInputBytesAsync(input, long.MaxValue, CancellationToken.None);
+            CollectionAssert.AreEqual(await File.ReadAllBytesAsync(inputPath), encodedBytes);
+        }
+        finally
+        {
+            File.Delete(inputPath);
+        }
+    }
+
     private static Task<DataPackageView> ReadFileAsync(string path)
         => CliInputReader.ReadAsync(new FileInfo(path), false, new TestClipboardAdapter(), TextReader.Null, 20000, CancellationToken.None);
 

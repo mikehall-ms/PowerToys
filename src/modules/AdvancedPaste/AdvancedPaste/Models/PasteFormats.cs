@@ -41,6 +41,17 @@ public enum PasteFormats
     Json = 2,
 
     [PasteFormatMetadata(
+        IsCoreAction = true,
+        ResourceId = "PasteAsBase64",
+        IconGlyph = "\uE8C1",
+        IconPathData = "M7,3 H4.5 A2.5,2.5 0 0 0 2,5.5 V10.5 A2.5,2.5 0 0 0 4.5,13 H5 A2.5,2.5 0 0 0 7.5,10.5 V10 A2.5,2.5 0 0 0 5,7.5 H3 V5.5 A1.5,1.5 0 0 1 4.5,4 H7 A0.5,0.5 0 0 0 7,3 Z M3,8.5 H5 A1.5,1.5 0 0 1 6.5,10 V10.5 A1.5,1.5 0 0 1 5,12 H4.5 A1.5,1.5 0 0 1 3,10.5 Z M11.5,5.35 L9.37,9 H11.5 Z M12.13,3.02 C12.35,3.08 12.5,3.27 12.5,3.5 V9 H14 A0.5,0.5 0 0 1 14,10 H12.5 V12.5 A0.5,0.5 0 0 1 11.5,12.5 V10 H8.5 A0.5,0.5 0 0 1 8.07,9.25 L11.57,3.25 C11.68,3.05 11.91,2.96 12.13,3.02 Z",
+        RequiresAIService = false,
+        CanPreview = false,
+        SupportedClipboardFormats = ClipboardFormat.Text | ClipboardFormat.Image | ClipboardFormat.Audio | ClipboardFormat.Video | ClipboardFormat.File,
+        KernelFunctionDescription = "Encodes a single copied file (its original bytes), a clipboard image (as PNG), or clipboard text (as UTF-8) as Base64 text.")]
+    Base64 = 13,
+
+    [PasteFormatMetadata(
         IsCoreAction = false,
         ResourceId = "FixSpellingAndGrammar",
         IconGlyph = "\uE8E2",

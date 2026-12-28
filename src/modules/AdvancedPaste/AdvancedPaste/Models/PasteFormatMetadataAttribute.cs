@@ -15,6 +15,11 @@ public sealed class PasteFormatMetadataAttribute : Attribute
 
     public string IconGlyph { get; init; }
 
+    /// <summary>
+    /// Gets optional filled path markup on a 16x16 grid, used instead of <see cref="IconGlyph"/> when no suitable Segoe Fluent glyph exists.
+    /// </summary>
+    public string IconPathData { get; init; }
+
     public bool RequiresAIService { get; init; }
 
     public bool CanPreview { get; init; }

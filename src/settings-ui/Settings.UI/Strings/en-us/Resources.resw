@@ -2231,6 +2231,24 @@ Made with 💗 by Microsoft and the PowerToys community.</value>
   <data name="PasteAsJson_Shortcut.Header" xml:space="preserve">
     <value>Paste as JSON directly</value>
   </data>
+  <data name="PasteAsBase64_Shortcut.Header" xml:space="preserve">
+    <value>Paste as Base64 directly</value>
+    <comment>Base64 is a text encoding of binary data; do not translate "Base64"</comment>
+  </data>
+  <data name="PasteAsBase64_Shortcut.Description" xml:space="preserve">
+    <value>Encodes a single copied file, an image, or text as Base64 text</value>
+    <comment>Base64 is a text encoding of binary data; do not translate "Base64"</comment>
+  </data>
+  <data name="PasteAsBase64_MaxInputSize.Header" xml:space="preserve">
+    <value>Maximum input size (MiB)</value>
+    <comment>MiB is the abbreviation for mebibytes (1,048,576 bytes)</comment>
+  </data>
+  <data name="PasteAsBase64_MaxInputSize.Description" xml:space="preserve">
+    <value>Larger clipboard content is not encoded. Base64 text is about a third larger than its input</value>
+  </data>
+  <data name="PasteAsBase64_MaxInputSizeInput.AutomationProperties.Name" xml:space="preserve">
+    <value>Maximum input size in mebibytes</value>
+  </data>
   <data name="ImageToText.Header" xml:space="preserve">
     <value>Image to text</value>
   </data>
@@ -4583,6 +4601,10 @@ Activate by holding the key for the character you want to add an accent to, then
   </data>
   <data name="Oobe_AdvancedPasteJson_HowToUse.Text" xml:space="preserve">
     <value>to paste your clipboard data as JSON. Note: Clipboard content data has to contain XML or CSV text.</value>
+  </data>
+  <data name="Oobe_AdvancedPasteBase64_HowToUse.Text" xml:space="preserve">
+    <value>to paste a single copied file, an image, or text as Base64 text.</value>
+    <comment>Base64 is a text encoding of binary data; do not translate "Base64"</comment>
   </data>
   <data name="Shell_CmdNotFound.Content" xml:space="preserve">
     <value>Command Not Found</value>

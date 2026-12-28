@@ -22,7 +22,8 @@ internal static class CliInputReader
         IClipboardAdapter clipboard,
         TextReader stdin,
         int maximumTextCharacters,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool preserveFileBytes = false)
     {
         if (inputFile is null && !stdinRequested)
         {
@@ -36,6 +37,17 @@ internal static class CliInputReader
             var package = new DataPackage();
             package.SetText(await ReadBoundedAsync(stdin, maximumTextCharacters, cancellationToken));
             return package.GetView();
+        }
+
+        if (preserveFileBytes)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!inputFile!.Exists)
+            {
+                throw new IOException();
+            }
+
+            return await CreateFilePackageViewAsync(inputFile);
         }
 
         return await ReadFileAsync(inputFile!, maximumTextCharacters, cancellationToken);

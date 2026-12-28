@@ -21,6 +21,7 @@ namespace CommonLibTest
             "AdvancedPasteUI_Shortcut",
             "PasteAsMarkdown_Shortcut",
             "PasteAsJson_Shortcut",
+            "PasteAsBase64_Shortcut",
             "ImageToText",
             "FixSpellingAndGrammar",
             "PasteAsTxtFile",
@@ -91,6 +92,16 @@ namespace CommonLibTest
             Assert.IsNotNull(settings);
 
             Assert.AreEqual(AdvancedPasteProperties.DefaultPasteAsJpgQuality, settings.Properties.PasteAsJpgQuality.Value);
+        }
+
+        [TestMethod]
+        public void LegacySettingsWithoutBase64SettingsUseDefaults()
+        {
+            var settings = JsonSerializer.Deserialize(LegacySettingsJson, SettingsSerializationContext.Default.AdvancedPasteSettings);
+            Assert.IsNotNull(settings);
+
+            Assert.AreEqual(AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB, settings.Properties.PasteAsBase64MaxInputSizeMiB.Value);
+            Assert.IsFalse(settings.Properties.PasteAsBase64Shortcut.IsValid());
         }
 
         [TestMethod]

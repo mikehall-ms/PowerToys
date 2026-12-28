@@ -431,6 +431,7 @@ namespace AdvancedPaste.ViewModels
 
             UpdateFormats(StandardPasteFormats, Enum.GetValues<PasteFormats>()
                                                     .Where(format => PasteFormat.MetadataDict[format].IsCoreAction || _userSettings.AdditionalActions.Contains(format))
+                                                    .OrderByDescending(format => PasteFormat.MetadataDict[format].IsCoreAction)
                                                     .Select(CreateStandardPasteFormat));
 
             UpdateFormats(
@@ -715,6 +716,22 @@ namespace AdvancedPaste.ViewModels
             await ExecutePasteFormatAsync(CreateStandardPasteFormat(format), source, forceCoaching);
         }
 
+        private string GetDisabledFormatErrorResourceId(PasteFormat pasteFormat)
+        {
+            if (pasteFormat.SupportsClipboardFormats(AvailableClipboardFormats))
+            {
+                return "PasteError";
+            }
+
+            // Multiple files or a folder aren't reported as a clipboard format, so explain why Base64 can't use them.
+            if (pasteFormat.Format == PasteFormats.Base64 && ClipboardData?.Contains(StandardDataFormats.StorageItems) == true)
+            {
+                return "PasteAsBase64_SingleFileRequired";
+            }
+
+            return "ClipboardEmptyWarning";
+        }
+
         internal async Task ExecutePasteFormatAsync(PasteFormat pasteFormat, PasteActionSource source, bool forceCoaching = false)
         {
             if (IsBusy)
@@ -725,7 +742,7 @@ namespace AdvancedPaste.ViewModels
 
             if (!pasteFormat.IsEnabled)
             {
-                PasteActionError = PasteActionError.FromResourceId(pasteFormat.SupportsClipboardFormats(AvailableClipboardFormats) ? "PasteError" : "ClipboardEmptyWarning");
+                PasteActionError = PasteActionError.FromResourceId(GetDisabledFormatErrorResourceId(pasteFormat));
                 return;
             }
 

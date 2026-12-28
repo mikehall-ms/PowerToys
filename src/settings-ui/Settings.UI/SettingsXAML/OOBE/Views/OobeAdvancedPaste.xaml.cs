@@ -51,6 +51,12 @@ namespace Microsoft.PowerToys.Settings.UI.OOBE.Views
             {
                 PasteAsJsonHotkeyControl.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
             }
+
+            PasteAsBase64HotkeyControl.Keys = SettingsRepository<AdvancedPasteSettings>.GetInstance(SettingsUtils.Default).SettingsConfig.Properties.PasteAsBase64Shortcut.GetKeysList();
+            if (PasteAsBase64HotkeyControl.Keys.Count > 0)
+            {
+                PasteAsBase64HotkeyControl.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
+            }
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)

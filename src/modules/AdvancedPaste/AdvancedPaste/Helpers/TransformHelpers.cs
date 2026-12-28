@@ -20,13 +20,14 @@ namespace AdvancedPaste.Helpers;
 
 public static class TransformHelpers
 {
-    public static async Task<DataPackage> TransformAsync(PasteFormats format, DataPackageView clipboardData, CancellationToken cancellationToken, IProgress<double> progress, int jpgQuality = AdvancedPasteProperties.DefaultPasteAsJpgQuality)
+    public static async Task<DataPackage> TransformAsync(PasteFormats format, DataPackageView clipboardData, CancellationToken cancellationToken, IProgress<double> progress, int jpgQuality = AdvancedPasteProperties.DefaultPasteAsJpgQuality, int base64MaxInputSizeMiB = AdvancedPasteProperties.DefaultPasteAsBase64MaxInputSizeMiB)
     {
         return format switch
         {
             PasteFormats.PlainText => await ToPlainTextAsync(clipboardData),
             PasteFormats.Markdown => CreateDataPackageFromText(await MarkdownHelper.ToMarkdownAsync(clipboardData, cancellationToken)),
             PasteFormats.Json => CreateDataPackageFromText(await JsonHelper.ToJsonFromXmlOrCsvAsync(clipboardData, cancellationToken)),
+            PasteFormats.Base64 => await Base64Helper.ToBase64Async(clipboardData, base64MaxInputSizeMiB, cancellationToken),
             PasteFormats.ImageToText => await ImageToTextAsync(clipboardData, cancellationToken),
             PasteFormats.PasteAsTxtFile => await ToTxtFileAsync(clipboardData, cancellationToken),
             PasteFormats.PasteAsPngFile => await ToPngFileAsync(clipboardData, cancellationToken),

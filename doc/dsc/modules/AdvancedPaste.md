@@ -61,6 +61,20 @@ Sets the keyboard shortcut for pasting as JSON.
 
 **Type:** object (same structure as PasteAsPlainTextHotkey)
 
+### PasteAsBase64Hotkey
+
+Sets the keyboard shortcut for pasting the clipboard as Base64 text. The clipboard must hold a single file, an image, or text.
+
+**Type:** object (same structure as PasteAsPlainTextHotkey)
+
+### PasteAsBase64MaxInputSizeMiB
+
+Sets the largest input, in MiB, that Paste as Base64 encodes. Larger files, images, or text are rejected and the clipboard is left unchanged.
+
+**Type:** integer  
+**Allowed values:** `1` to `100`  
+**Default:** `10`
+
 ### ShowCustomPreview
 
 Controls whether a preview window is shown before pasting custom formats.

@@ -29,6 +29,8 @@ namespace AdvancedPaste.Settings
 
         public int PasteAsJpgQuality { get; }
 
+        public int PasteAsBase64MaxInputSizeMiB { get; }
+
         public string FixSpellingAndGrammarPrompt { get; }
 
         public string FixSpellingAndGrammarSystemPrompt { get; }
